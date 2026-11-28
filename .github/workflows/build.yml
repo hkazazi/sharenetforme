@@ -1,0 +1,61 @@
+name: build
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ "v*" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "stable"
+          cache: false
+
+      - name: Vet
+        working-directory: src
+        run: go vet ./...
+
+      - name: Build
+        working-directory: src
+        shell: pwsh
+        run: |
+          $env:CGO_ENABLED = "0"
+          go build -trimpath -buildvcs=false `
+            -ldflags "-s -w -H windowsgui" `
+            -o ../ShareNet.exe .
+          Get-Item ../ShareNet.exe | Select-Object Name, Length
+
+      - name: Smoke test
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath ./ShareNet.exe -ArgumentList "--no-ui" -PassThru
+          Start-Sleep -Seconds 4
+          try {
+            $state = Invoke-RestMethod -Uri "http://127.0.0.1:39117/api/state" -TimeoutSec 10
+            "version=$($state.version) socks=$($state.socks_up) http=$($state.http_up)"
+            if (-not $state.http_up) { throw "HTTP proxy did not start" }
+          } finally {
+            Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
+          }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ShareNet-windows-amd64
+          path: ShareNet.exe
+          if-no-files-found: error
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ShareNet.exe
+          generate_release_notes: true

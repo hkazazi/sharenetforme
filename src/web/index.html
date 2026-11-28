@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShareNet</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="shell">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark">⇄</div>
+      <div>
+        <div class="title">ShareNet <span class="ver" id="ver"></span></div>
+        <div class="sub">پروکسی SOCKS5 و HTTP برای دستگاه‌های دیگر</div>
+      </div>
+    </div>
+    <div class="pill" id="pill"><i></i><span>در حال راه‌اندازی…</span></div>
+  </header>
+
+  <main>
+    <section class="card hero">
+      <div class="hero-grid">
+        <div class="hero-main">
+          <div class="label">IP خروج از مسیر پروکسی</div>
+          <div class="ip" id="ip">—</div>
+          <div class="meta" id="meta">در حال بررسی…</div>
+        </div>
+        <div class="ccwrap">
+          <div class="cc" id="cc">–</div>
+          <div class="ccname" id="ccname">کشور</div>
+        </div>
+      </div>
+      <div class="hero-foot">
+        <button class="btn ghost small" id="recheck">
+          <span class="spin" id="spin"></span> بررسی مجدد
+        </button>
+        <span class="age" id="age"></span>
+        <span class="direct" id="direct"></span>
+      </div>
+    </section>
+
+    <div class="cols">
+      <section class="card">
+        <h2>سرور پروکسی</h2>
+
+        <div class="srvrow">
+          <label class="switch"><input type="checkbox" id="socks_on"><span class="track"></span></label>
+          <div class="srvname">SOCKS5</div>
+          <div class="portwrap"><input class="port" id="socks_port" inputmode="numeric" maxlength="5"></div>
+          <div class="state" id="socks_state"></div>
+        </div>
+        <div class="srvrow">
+          <label class="switch"><input type="checkbox" id="http_on"><span class="track"></span></label>
+          <div class="srvname">HTTP</div>
+          <div class="portwrap"><input class="port" id="http_port" inputmode="numeric" maxlength="5"></div>
+          <div class="state" id="http_state"></div>
+        </div>
+        <div class="errline" id="srv_err"></div>
+
+        <div class="field">
+          <label>دسترسی از شبکه</label>
+          <select id="bind_mode">
+            <option value="all">همه دستگاه‌های شبکه (0.0.0.0)</option>
+            <option value="loopback">فقط همین کامپیوتر (127.0.0.1)</option>
+          </select>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="srvrow">
+          <label class="switch"><input type="checkbox" id="auth_on"><span class="track"></span></label>
+          <div class="srvname">نام کاربری و رمز عبور</div>
+          <div class="state" id="auth_state"></div>
+        </div>
+        <div class="creds" id="creds">
+          <input id="user" placeholder="username" autocomplete="off" spellcheck="false">
+          <input id="pass" placeholder="password" autocomplete="off" spellcheck="false">
+          <button class="btn tiny" id="genpass" title="رمز تصادفی">تصادفی</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <details class="more" id="protos" open>
+          <summary>پروتکل‌های v2ray و سابسکریپشن</summary>
+
+          <div class="srvrow">
+            <label class="switch"><input type="checkbox" id="vless_on"><span class="track"></span></label>
+            <div class="srvname">VLESS</div>
+            <div class="portwrap"><input class="port" id="vless_port" inputmode="numeric" maxlength="5"></div>
+            <div class="state" id="vless_state"></div>
+          </div>
+          <div class="line3">
+            <input id="vless_uuid" dir="ltr" spellcheck="false" placeholder="uuid">
+            <button class="btn tiny" id="regen_uuid">UUID تازه</button>
+          </div>
+
+          <div class="srvrow">
+            <label class="switch"><input type="checkbox" id="ss_on"><span class="track"></span></label>
+            <div class="srvname">Shadowsocks</div>
+            <div class="portwrap"><input class="port" id="ss_port" inputmode="numeric" maxlength="5"></div>
+            <div class="state" id="ss_state"></div>
+          </div>
+          <div class="line3">
+            <select id="ss_method">
+              <option value="aes-256-gcm">aes-256-gcm</option>
+              <option value="aes-128-gcm">aes-128-gcm</option>
+            </select>
+            <input id="ss_password" dir="ltr" spellcheck="false" placeholder="password">
+            <button class="btn tiny" id="regen_ss">رمز تازه</button>
+          </div>
+
+          <div class="srvrow">
+            <label class="switch"><input type="checkbox" id="trojan_on"><span class="track"></span></label>
+            <div class="srvname">Trojan</div>
+            <div class="portwrap"><input class="port" id="trojan_port" inputmode="numeric" maxlength="5"></div>
+            <div class="state" id="trojan_state"></div>
+          </div>
+          <div class="line3">
+            <input id="trojan_password" dir="ltr" spellcheck="false" placeholder="password">
+            <button class="btn tiny" id="regen_trojan">رمز تازه</button>
+          </div>
+
+          <div class="srvrow">
+            <label class="switch"><input type="checkbox" id="sub_on"><span class="track"></span></label>
+            <div class="srvname">سابسکریپشن</div>
+            <div class="portwrap"><input class="port" id="sub_port" inputmode="numeric" maxlength="5"></div>
+            <div class="state" id="sub_state"></div>
+          </div>
+          <div class="srvrow" style="padding-top:0">
+            <div class="srvname" style="min-width:auto;font-weight:400;color:var(--muted);font-size:12px">نسخهٔ HTTPS</div>
+            <div class="portwrap"><input class="port" id="sub_https_port" inputmode="numeric" maxlength="5"></div>
+            <div class="state" id="sub_tls_state"></div>
+          </div>
+          <p class="hint" style="margin-top:6px">HTTPS با گواهی خودامضای همین برنامه سرو می‌شود؛ همهٔ لینک‌ها هم روی HTTP ساده در دسترس‌اند.</p>
+
+          <details class="more" style="margin-top:10px">
+            <summary>گواهی TLS و Windows Defender</summary>
+            <div class="actions" style="margin-top:10px">
+              <button class="btn tiny" id="trustcert">نصب گواهی در ویندوز</button>
+              <button class="btn tiny ghost" id="opencert">نمایش فایل گواهی</button>
+              <button class="btn tiny ghost" id="defender">استثنا در Defender</button>
+            </div>
+            <p class="hint" id="certinfo"></p>
+            <p class="hint">اگر Defender برنامه را حذف/مسدود کرد یا اتصال‌ها را قطع کرد، «استثنا در Defender» را بزنید (یک بار UAC). گواهی خودامضا برای Trojan و ساب HTTPS استفاده می‌شود؛ کلاینت باید گزینهٔ «allow insecure / skip certificate» را روشن کند یا این گواهی را نصب کند.</p>
+          </details>
+        </details>
+
+        <div class="divider"></div>
+
+        <div class="field">
+          <label>مسیر خروج — روی چه چیزی پروکسی شود؟</label>
+          <select id="up_kind">
+            <option value="direct">مستقیم: همان VPN/روت فعال ویندوز</option>
+            <option value="socks5">زنجیره به پروکسی SOCKS5 دیگر</option>
+            <option value="http">زنجیره به پروکسی HTTP دیگر</option>
+          </select>
+        </div>
+        <div class="upwrap" id="upwrap">
+          <input id="up_addr" placeholder="127.0.0.1:10808" dir="ltr" spellcheck="false">
+          <div class="credline">
+            <input id="up_user" placeholder="user اختیاری" dir="ltr" spellcheck="false">
+            <input id="up_pass" placeholder="pass اختیاری" dir="ltr" spellcheck="false">
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <div class="field"><label>پروکسی‌های محلی کشف‌شده (برای زنجیره بزنید)</label></div>
+        <div class="chips" id="chips"></div>
+
+        <div class="quick">
+          <div><b>۱</b> وی‌پی‌ان ویندوز را وصل کنید (هر کلاینتی: WireGuard، OpenVPN، v2rayN، …).</div>
+          <div><b>۲</b> دستگاه دیگر را به همان Wi‑Fi وصل کنید.</div>
+          <div><b>۳</b> QR را اسکن کنید یا آدرس SOCKS5/HTTP را در برنامه وارد کنید.</div>        </div>
+      </section>
+
+      <section class="card">
+        <h2>اتصال از دستگاه دیگر</h2>
+        <div class="tabs">
+          <button class="tab active" data-tab="socks5">SOCKS5</button>
+          <button class="tab" data-tab="http">HTTP</button>
+          <button class="tab" data-tab="vless">VLESS</button>
+          <button class="tab" data-tab="ss">SS</button>
+          <button class="tab" data-tab="trojan">Trojan</button>
+          <button class="tab" data-tab="sub">ساب</button>
+        </div>
+
+        <div class="fmtrow" id="fmtrow">
+          <span class="fmtlabel">فرمت لینک</span>
+          <div class="seg">
+            <button class="segbtn active" data-fmt="v2ray">v2ray / V2Box</button>
+            <button class="segbtn" data-fmt="standard">استاندارد</button>
+          </div>
+        </div>
+
+        <div class="fmtrow" id="subfmtrow">
+          <span class="fmtlabel">نوع لینک</span>
+          <div class="seg">
+            <button class="segbtn active" data-subscheme="https">HTTPS</button>
+            <button class="segbtn" data-subscheme="http">HTTP</button>
+          </div>
+        </div>
+
+        <div class="qrbox"><canvas id="qr" width="260" height="260"></canvas></div>
+
+        <div class="linkbox">
+          <input id="link" readonly dir="ltr" spellcheck="false">
+          <button class="btn tiny" id="copy">کپی</button>
+        </div>
+        <div class="actions">
+          <button class="btn ghost small" id="saveqr">ذخیرهٔ تصویر QR</button>
+          <button class="btn ghost small" id="firewall">باز کردن پورت در فایروال</button>
+        </div>
+        <p class="fmthint" id="fmthint"></p>
+
+        <div class="field">
+          <label>آدرسی که در QR قرار می‌گیرد</label>
+          <select id="pick_ip"></select>
+        </div>
+
+        <details class="more">
+          <summary>کانفیگ متنی برای برنامه‌ها</summary>
+          <div class="cfg">
+            <div class="cfgh">Clash / Mihomo</div>
+            <pre id="cfg_clash" dir="ltr"></pre>
+            <button class="btn tiny" data-copy="cfg_clash">کپی</button>
+          </div>
+          <div class="cfg">
+            <div class="cfgh">v2ray / Xray (outbound JSON)</div>
+            <pre id="cfg_v2ray" dir="ltr"></pre>
+            <button class="btn tiny" data-copy="cfg_v2ray">کپی</button>
+          </div>
+        </details>
+
+        <p class="hint">دستگاه دیگر باید روی همین شبکه (Wi‑Fi/کابل) باشد. آدرس SOCKS5/HTTP را دستی وارد کنید، یا QR تب‌های VLESS / SS را با v2rayNG، V2Box، NekoBox یا Clash اسکن کنید، یا آدرس تب «ساب» را به‌عنوان Subscription اضافه کنید.</p>
+      </section>
+    </div>
+
+    <div class="cols two">
+      <section class="card">
+        <div class="loghead">
+          <h2>دستگاه‌های متصل</h2>
+          <div class="logtools"><span class="stats" id="clientstats"></span></div>
+        </div>
+        <div class="clientlist" id="clients">
+          <div class="empty">هنوز دستگاهی به برنامه وصل نشده است.</div>
+        </div>
+        <p class="hint">هر دستگاهی که به یکی از سرورها (SOCKS5، HTTP، Trojan، VLESS، SS) وصل شود اینجا با IP، حجم و زمان آخرین فعالیت دیده می‌شود. اگر گوشی/آی‌پد را وصل کردید و اینجا چیزی نیامد، یعنی ترافیک اصلاً به این کامپیوتر نرسیده (Wi‑Fi دیگر، فایروال، AP isolation یا IP اشتباه در تنظیمات).</p>
+      </section>
+
+      <section class="card">
+        <div class="loghead">
+          <h2>هات‌اسپات Wi‑Fi</h2>
+          <div class="logtools"><span class="stats" id="hsstate"></span></div>
+        </div>
+        <div class="hsrow">
+          <div class="field"><label>نام شبکه (SSID)</label><input id="hs_ssid" dir="ltr" maxlength="32" placeholder="ShareNet"></div>
+          <div class="field"><label>رمز (حداقل ۸ کاراکتر)</label><input id="hs_pass" dir="ltr" maxlength="63" placeholder="********"></div>
+        </div>
+        <div class="actions">
+          <button class="btn" id="hs_start">ساخت و روشن‌کردن هات‌اسپات</button>
+          <button class="btn ghost" id="hs_stop">خاموش‌کردن</button>
+          <button class="btn ghost small" id="hs_refresh">بررسی</button>
+        </div>
+        <div class="hsinfo" id="hsinfo"></div>
+        <div class="hsnext" id="hsnext" hidden></div>
+        <div class="clientlist small" id="hsclients"></div>
+        <p class="hint">ویندوز یک شبکهٔ Wi‑Fi جدید می‌سازد و اینترنت همین کامپیوتر (و هر چیزی که از VPN آن می‌گذرد) را با آن شریک می‌کند. آی‌پد/گوشی را به این شبکه وصل کنید و QR یا لینک ساب را اسکن کنید؛ چون دستگاه‌ها حالا مستقیم به همین کامپیوتر وصل‌اند، مشکلات «وصل نمی‌شود» کمتر می‌شود. هات‌اسپات ویندوز اینترنت همین کامپیوتر را شریک می‌کند؛ اگر اینترنت با کابل/USB باشد هم کار می‌کند.</p>
+      </section>
+    </div>
+
+    <section class="card logs">
+      <div class="loghead">
+        <h2>رویدادها</h2>
+        <div class="logtools">
+          <span class="stats" id="stats"></span>
+          <button class="btn tiny" id="openlog">فایل لاگ</button>
+        </div>
+      </div>
+      <div class="prevex" id="prevex"></div>
+      <div class="logbody" id="log"></div>
+    </section>
+  </main>
+
+  <footer>
+    <button class="btn ghost small" id="restart">اعمال مجدد تنظیمات</button>
+    <button class="btn danger small" id="quit">خروج از برنامه</button>
+    <span class="note">بستن پنجره برنامه را متوقف نمی‌کند؛ بازکردن دوباره از این آدرس:</span>
+    <span class="path" id="path"></span>
+  </footer>
+</div>
+
+<div class="overlay" id="overlay"><div class="ovbox"><div class="ovt">برنامه بسته شد</div><div class="ovs">می‌توانید این پنجره را ببندید.</div></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="/qrcode.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

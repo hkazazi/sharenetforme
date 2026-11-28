@@ -1,0 +1,21 @@
+# build output
+/ShareNet.exe
+/*.exe
+
+# runtime state written next to the executable
+sharenet.config.json
+sharenet.log
+sharenet.running
+sharenet-cert.pem
+sharenet-key.pem
+sharenet-cert.cer
+
+# editors / OS
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store
+
+# local build cache
+.build/
